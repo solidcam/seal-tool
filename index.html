@@ -144,6 +144,7 @@ button{font-family:inherit;font-size:14px;cursor:pointer}
   <div id="result" hidden>
     <div class="ok" id="resultInfo"></div>
     <button class="btn" id="dlBtn">下载 PDF</button>
+    <button class="btn2" id="openBtn" style="width:100%;margin-top:8px">📄 在新页面打开 PDF（手机下载不了时用）</button>
     <div class="pv">
       <div class="pv-head"><span>盖章效果预览</span><span class="row" style="flex:none"><button class="btn2" id="rPrev" style="padding:4px 10px">‹</button><button class="btn2" id="rNext" style="padding:4px 10px">›</button></span></div>
       <div class="pv-main" id="resultStage"><div class="load">正在渲染…</div></div>
@@ -566,6 +567,7 @@ $('dlBtn').addEventListener('click',()=>{
   a.download=($('outName').value.trim()||'合同_盖章').replace(/[\\/:*?"<>|]/g,'')+'.pdf';
   document.body.appendChild(a);a.click();a.remove();
 });
+$('openBtn').addEventListener('click',()=>{ if(S.resultUrl) window.open(S.resultUrl,'_blank'); });
 $('genBtn').addEventListener('click',generate);
 $('saveCfg').addEventListener('click',saveCfg);
 $('loadCfg').addEventListener('click',loadCfg);
